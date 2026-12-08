@@ -1,37 +1,96 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0b10">
   <title>ZUNO — Conectá con personas</title>
-  <meta name="description" content="ZUNO es una plataforma social para conectar, conversar y compartir experiencias.">
+  <meta name="description" content="ZUNO es una plataforma social para descubrir personas, conversar y compartir momentos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101018;
-      color: white;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      text-align: center;
-    }
-    main { max-width: 650px; padding: 40px 24px; }
-    h1 { font-size: 64px; margin: 0; color: #a78bfa; }
-    h2 { font-size: 28px; }
-    p { color: #c7c7d1; line-height: 1.7; }
-    a { color: #c4b5fd; }
+    :root{font-family:'DM Sans',sans-serif;color:#f7f4fb;background:#0c0b10;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}
+    body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 17% 45%,#24152d 0,transparent 39%),radial-gradient(ellipse at 85% 20%,#21152c 0,transparent 32%),#0c0b10}
+    .shell{max-width:1240px;margin:auto;padding:0 54px}
+    header{height:92px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font:800 27px Manrope,sans-serif;letter-spacing:-1.5px}
+    .mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#ed4f9d,#8d50ed);font:800 25px Manrope;box-shadow:0 7px 24px #b3479140}
+    .top-note{font-size:10px;letter-spacing:2px;color:#8e8796;text-transform:uppercase}
+    .hero{min-height:calc(100vh - 150px);display:grid;grid-template-columns:1fr 430px;align-items:center;gap:8%;padding:55px 0 75px}
+    .copy{position:relative;isolation:isolate}
+    .eyebrow{font-size:11px;letter-spacing:2px;color:#d4a1dc;font-weight:700;display:flex;align-items:center;gap:10px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:#ee61ac;box-shadow:0 0 15px #ee61ac}
+    h1{font:800 clamp(54px,6vw,82px)/1.06 Manrope,sans-serif;letter-spacing:-5px;margin:28px 0 24px}
+    h1 span{background:linear-gradient(90deg,#f078b8,#a77af5);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:490px;color:#aaa2b2;line-height:1.8;font-size:16px;margin:0}
+    .features{display:flex;flex-wrap:wrap;gap:22px;margin-top:35px;color:#c9c2d0;font-size:12px}
+    .features span{display:flex;align-items:center;gap:8px}
+    .features b{color:#d477bd;font-size:16px;font-weight:600}
+    .cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:39px;padding:15px 22px;border-radius:12px;background:linear-gradient(100deg,#df579f,#9258dc);color:#fff;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 10px 30px #b3479140;transition:transform .2s,box-shadow .2s}
+    .cta:hover{transform:translateY(-2px);box-shadow:0 14px 34px #b3479155}
+    .cta span{font-size:19px;line-height:12px}
+    .visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:470px}
+    .glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#a7478b45 0,transparent 68%);filter:blur(8px)}
+    .panel{position:relative;width:min(100%,350px);padding:24px;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(145deg,#211b29ed,#141219f2);box-shadow:0 30px 100px #0009;transform:rotate(2deg)}
+    .panel-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #ffffff12}
+    .mini-brand{display:flex;align-items:center;gap:8px;font:800 18px Manrope;letter-spacing:-.7px}
+    .mini-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:linear-gradient(135deg,#ed4f9d,#8d50ed);font-size:17px}
+    .online{display:flex;align-items:center;gap:6px;color:#a99eae;font-size:10px}
+    .online i{width:6px;height:6px;border-radius:50%;background:#70d6a1}
+    .panel h2{font:700 19px Manrope;margin:22px 0 5px;letter-spacing:-.5px}
+    .sub{margin:0;color:#938b9b;font-size:11px}
+    .person{display:flex;align-items:center;gap:12px;margin-top:19px;padding:12px;border-radius:15px;background:#ffffff08;border:1px solid #ffffff0d}
+    .avatar{width:43px;height:43px;flex:0 0 43px;border-radius:14px;background:linear-gradient(135deg,#e86ba9,#8959d9);display:grid;place-items:center;font:700 17px Manrope;color:white}
+    .avatar.two{background:linear-gradient(135deg,#d78c78,#8e62ba)}
+    .avatar.three{background:linear-gradient(135deg,#6f9fbd,#8464bb)}
+    .person strong{display:block;font-size:12px;color:#f4edf7}
+    .person small{display:block;margin-top:4px;color:#91899a;font-size:10px}
+    .tag{margin-left:auto;padding:6px 8px;border-radius:8px;background:#d75ca61c;color:#e9a5ce;font-size:9px}
+    .bubble{margin-top:19px;padding:15px;border-radius:15px;background:linear-gradient(120deg,#d9579c20,#9258dc20);border:1px solid #d75ca629;color:#d9cbdc;font-size:11px;line-height:1.65}
+    .bubble strong{display:block;color:#f1c0df;font-size:10px;margin-bottom:5px}
+    .footnote{margin-top:20px;text-align:center;color:#807787;font-size:10px;letter-spacing:.3px}
+    footer{height:58px;border-top:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;color:#8e8796;font-size:10px;letter-spacing:1px}
+    footer a{color:#b99ac5;text-decoration:none}
+    @media(max-width:900px){.shell{padding:0 25px}.hero{grid-template-columns:1fr;gap:28px;padding:65px 0}.copy{text-align:center}.lead{margin:auto}.eyebrow,.features{justify-content:center}.visual{min-height:420px}.cta{margin-top:30px}h1{letter-spacing:-3px}}
+    @media(max-width:520px){.shell{padding:0 17px}header{height:72px}.brand{font-size:24px;gap:8px}.mark{width:32px;height:32px;font-size:23px}.top-note{font-size:8px;letter-spacing:1px}.hero{padding:48px 0 35px;gap:18px}.eyebrow{font-size:9px;letter-spacing:1.5px}h1{font-size:clamp(48px,14vw,62px);letter-spacing:-3px;margin:20px 0 16px}.lead{font-size:13px;line-height:1.7}.features{gap:13px;margin-top:24px}.features span{font-size:10px}.cta{width:100%;padding:15px}.visual{min-height:390px}.panel{padding:20px;border-radius:23px;max-width:330px}.panel h2{font-size:18px}footer{height:48px;font-size:9px}footer span:last-child{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
-  <main>
-    <h1>ZUNO</h1>
-    <h2>Conectá con personas. Compartí momentos.</h2>
-    <p>ZUNO es una plataforma social desarrollada con tecnologías web modernas y JavaScript.</p>
-    <p>Un espacio para descubrir personas, conversar, compartir historias y crear conexiones.</p>
-    <p><a href="https://zuno.qd.je/">Visitar ZUNO</a></p>
-  </main>
+  <div class="shell">
+    <header>
+      <a class="brand" href="https://zuno.qd.je/" aria-label="ZUNO inicio"><span class="mark">Z</span><span>ZUNO</span></a>
+      <div class="top-note">Conectá · Compartí · Descubrí</div>
+    </header>
+    <main class="hero">
+      <section class="copy">
+        <div class="eyebrow"><span class="dot"></span> Un nuevo espacio para conectar</div>
+        <h1>Conectá con personas.<br><span>Compartí momentos.</span></h1>
+        <p class="lead">Descubrí personas, empezá conversaciones y compartí historias. ZUNO reúne todo lo que te acerca a nuevas conexiones, en un solo lugar.</p>
+        <div class="features">
+          <span><b>✦</b> Descubrí personas</span>
+          <span><b>♡</b> Compartí historias</span>
+          <span><b>✉</b> Conversá</span>
+        </div>
+        <a class="cta" href="https://zuno.qd.je/">Entrar a ZUNO <span>→</span></a>
+      </section>
+      <aside class="visual" aria-label="Vista ilustrativa de ZUNO">
+        <div class="glow"></div>
+        <div class="panel">
+          <div class="panel-top"><div class="mini-brand"><span class="mini-mark">Z</span>ZUNO</div><div class="online"><i></i> Conectando personas</div></div>
+          <h2>Descubrí nuevas conexiones</h2>
+          <p class="sub">Personas, historias y momentos cerca tuyo.</p>
+          <div class="person"><div class="avatar">M</div><div><strong>Momentos para compartir</strong><small>Historias y experiencias</small></div><span class="tag">Historias</span></div>
+          <div class="person"><div class="avatar two">C</div><div><strong>Conversaciones reales</strong><small>Conocé gente nueva</small></div><span class="tag">Chats</span></div>
+          <div class="person"><div class="avatar three">D</div><div><strong>Un mundo por descubrir</strong><small>Explorá a tu manera</small></div><span class="tag">Explorar</span></div>
+          <div class="bubble"><strong>Tu próximo encuentro puede empezar acá.</strong>Conectá, compartí y hacé que cada momento cuente.</div>
+          <div class="footnote">ZUNO · CONECTÁ A TU MANERA</div>
+        </div>
+      </aside>
+    </main>
+    <footer><span>© 2026 ZUNO</span><span>Una plataforma social para conectar.</span><a href="https://zuno.qd.je/">zuno.qd.je</a></footer>
+  </div>
 </body>
 </html>
-```
